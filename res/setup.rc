@@ -1,0 +1,53 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include "resource.h"
+#include "appinfo.h"
+
+1 RT_MANIFEST "sniplite.manifest"
+IDI_APP ICON "sniplite.ico"
+
+/* the program itself, built first by build.bat */
+IDR_APP_EXE RCDATA APP_EXE_A
+
+/* Places and sizes only: the texts come from src/lang_text.h and the font is replaced
+ * by the one of the language in use (src/lang.c). */
+IDD_SETUP DIALOGEX 0, 0, 236, 127
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+EXSTYLE WS_EX_APPWINDOW
+CAPTION APP_NAME_A
+FONT 9, "Microsoft YaHei UI", 400, 0, 0x86
+BEGIN
+    ICON            IDI_APP, -1, 12, 12, 20, 20
+    LTEXT           APP_NAME_A, IDC_S_TITLE, 42, 11, 180, 14
+    LTEXT           "", IDC_S_SUB, 42, 27, 186, 10
+    LTEXT           "", IDC_S_PATH, 12, 46, 214, 27, SS_EDITCONTROL /* three lines: a long path goes on at the next one */
+    AUTOCHECKBOX    "", IDC_S_AUTOSTART, 12, 74, 214, 12, WS_TABSTOP
+    AUTOCHECKBOX    "", IDC_S_OCR, 12, 89, 214, 12, WS_TABSTOP
+    PUSHBUTTON      "", IDC_S_BROWSE, 12, 106, 84, 15
+    DEFPUSHBUTTON   "", IDOK, 118, 106, 54, 15
+    PUSHBUTTON      "", IDCANCEL, 176, 106, 54, 15
+END
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION APP_VERSION_NUM
+PRODUCTVERSION APP_VERSION_NUM
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "FileDescription", APP_FILE_DESC_ZH
+      VALUE "FileVersion", APP_FILE_VERSION
+      VALUE "ProductName", APP_NAME_A
+      VALUE "ProductVersion", APP_PRODUCT_VERSION
+      VALUE "OriginalFilename", "sniplite_win_setup_amd64.exe"
+      VALUE "LegalCopyright", APP_LEGAL_COPYRIGHT
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END
