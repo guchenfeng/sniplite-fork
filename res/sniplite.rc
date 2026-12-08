@@ -39,13 +39,13 @@ IDI_APP ICON "sniplite.ico"
  * dialog font and the system DPI, so the same values render larger or
  * smaller on different displays. The height of a COMBOBOX is the room
  * its drop-down list needs when open; closed, the box is one line high. */
-IDD_SETTINGS DIALOGEX 0, 0, 252, 268
+IDD_SETTINGS DIALOGEX 0, 0, 252, 248
 STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
 EXSTYLE WS_EX_APPWINDOW
 CAPTION APP_NAME_A
 FONT 9, "Microsoft YaHei UI", 400, 0, 0x86
 BEGIN
-    CONTROL         "", IDC_TABS, "SysTabControl32", WS_TABSTOP, 6, 6, 240, 256
+    CONTROL         "", IDC_TABS, "SysTabControl32", WS_TABSTOP, 6, 6, 240, 236
 END
 
 IDD_PAGE_GENERAL DIALOGEX 0, 0, 220, 178
@@ -90,9 +90,9 @@ BEGIN
     AUTOCHECKBOX    "", IDC_APP_NAME, 8, 146, 204, 12, WS_TABSTOP
     COMBOBOX        IDC_APP_TITLE, 20, 160, 120, 40, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
     LTEXT           "", IDC_EXT_LABEL, 8, 182, 44, 10
-    COMBOBOX        IDC_EXT, 50, 180, 70, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
-    LTEXT           "", IDC_QLABEL, 132, 182, 44, 10
-    COMBOBOX        IDC_QLT, 176, 180, 54, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_EXT, 46, 180, 54, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "", IDC_QLABEL, 124, 182, 52, 10
+    COMBOBOX        IDC_QLT, 172, 180, 54, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
     PUSHBUTTON      "", IDC_DEFAULTS, 152, 200, 60, 15
 END
 

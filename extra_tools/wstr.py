@@ -3,7 +3,7 @@
 The assembly files cannot use the APP_* macros of src/appinfo.h, so after a
 rename regenerate the affected lines:
 
-    python tools/wstr.py "captool.overlay"
+    python extra_tools/wstr.py "captool.overlay"
 
 and paste the output where the old .short sequence was (keep the /* L"..." */
 comment above it).
@@ -12,7 +12,7 @@ import sys
 
 def main():
     if len(sys.argv) != 2:
-        sys.exit('usage: python tools/wstr.py "text"')
+        sys.exit('usage: python extra_tools/wstr.py "text"')
     s = sys.argv[1] + "\0"
     words = ["0x%04X" % ord(c) for c in s]
     for i in range(0, len(words), 8):

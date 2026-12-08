@@ -14,15 +14,15 @@
 个性化定制：
 
 - 移除 OCR 相关组件：`ocr_ui.c`、`ocr_table.c`、`ocr_get.c`、`ort.h` 和识别引擎全部删除；`src\ocr.c` 是桩实现，所有 OCR 调用点保持惰性。OCR 设置页、热键、托盘/菜单入口和 `--ocr` 辅助进程一并移除。
-- 只留英简两种语言：`locales\en.h` + `locales\zh-CN.h`，由 `tools\split_langs.py` 从 `src\lang_text.h` 生成；`tools\check_langs.py` 校验同步。
 - 保存后缀与编码选项：`sniplite.ini` 里存 `save_ext`、`jpeg_quality`、`png_filter`；WIC 编码器选项在 `src\image.S` 里经属性包写入（`IPropertyBag::Write`），按实际文件扩展名选择而非设置值。
-- 构建中不再有 `sniplite.com` 和安装程序；命令行走 `sniplite.exe --daemon <命令>`。
+- 构建和安装程序中不再有 `sniplite.com` ；命令行仅保留供 `exe` 内部使用所必需的部分。
+- 只留英简两种语言：`locales\en.h` + `locales\zh-CN.h`，由 `extra_tools\split_langs.py` 从 `src\lang_text.h` 生成；`extra_tools\check_langs.py` 校验同步。
 - `config_save` 先写 `sniplite.ini.tmp` 再原子替换，写入中途崩溃不会留下半个配置文件。
-- 改名：所有程序名和文件属性集中在 `src/appinfo.h`（`APP_*`），`res/*.rc` 和 `build.ps1` 也从这里取。显示名（`APP_NAME_W`）可以用中文；exe 名、ini 节名和内部窗口类名必须保持 ASCII——具体边界见 `appinfo.h` 注释。`tools/rebrand.py` 改文案，`tools/wstr.py` 重新生成 `.S` 里的 UTF-16 字符串。
+- 改名：所有程序名和文件属性集中在 `src/appinfo.h`（`APP_*`），`res/*.rc` 和 `build.ps1` 也从这里取。显示名（`APP_NAME_W`）可以用中文；exe 名、ini 节名和内部窗口类名必须保持 ASCII——具体边界见 `appinfo.h` 注释。`extra_tools/rebrand.py` 改文案，`extra_tools/wstr.py` 重新生成 `.S` 里的 UTF-16 字符串。
 
 [![English](https://img.shields.io/badge/English-eaeef2?style=flat-square)](../README.md) [![简体中文](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-1677e5?style=flat-square)](README.zh-CN.md)
 
-[![版本](https://img.shields.io/github/v/tag/MrTangLuyao/sniplite?sort=date&label=%E7%89%88%E6%9C%AC&style=flat-square&color=1677e5)](https://github.com/MrTangLuyao/sniplite/releases) [![系统](https://img.shields.io/badge/%E7%B3%BB%E7%BB%9F-Windows%2010%20%2F%2011-3b82f6?style=flat-square)](#下载) [![许可证](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-3b82f6?style=flat-square)](../LICENSE)
+[![版本](https://img.shields.io/github/v/tag/guchenfeng/sniplite-fork?sort=date&label=%E7%89%88%E6%9C%AC&style=flat-square&color=1677e5)](https://github.com/guchenfeng/sniplite-fork/tags) [![系统](https://img.shields.io/badge/%E7%B3%BB%E7%BB%9F-Windows%2010%20%2F%2011-3b82f6?style=flat-square)](#下载) [![许可证](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-3b82f6?style=flat-square)](../LICENSE)
 
 
 ## 默认快捷键
@@ -65,11 +65,11 @@
 
 平时大约 50 MB，主要是显卡驱动占的，刚截完图会短暂多占一些。想更省的话，可以在首选项的截屏页里选省内存，只占 2 MB 左右，代价是截图会慢一点。
 
-平时大约 50 MB，主要是显卡驱动占的，刚截完图会短暂多占一些。想更省的话，可以在首选项的截屏页里选省内存，只占 2 MB 左右，代价是截图会慢一点。
-
 ### 能像 QQ 截图那样，打开就截图、截完就退出吗？
 
-在首选项的“常规”页勾选“打开即截图，截完退出”。之后打开 sniplite 就直接进入截图，截完（贴图也都关掉后）自动退出。开机启动的 sniplite 仍然驻留托盘；按住 Shift 打开 sniplite 进入首选项。命令行用 `sniplite capture --once` 也一样。
+在首选项的“常规”页勾选“打开即截图，截完退出”。之后打开 sniplite 就直接进入截图，截完（贴图也都关掉后）自动退出。开机启动的 sniplite 仍然驻留托盘；按住 Shift 打开 sniplite 进入首选项。
+
+> 已移除功能：命令行用 `sniplite capture --once` 也一样。
 
 ### 会在电脑上留下什么？
 
@@ -81,11 +81,13 @@
 
 ### 能用命令行吗？
 
-能，`sniplite.exe` 本身就接受命令行参数（`sniplite.exe help` 查看用法）。这个定制版没有独立的命令行辅助程序；它是图形界面程序，出错时用弹窗提示而不是终端输出。
+*不，个性化版本移除了那个。*
+
+> 能，运行 sniplite help 就能看到用法。
 
 ## 自己编译
 
-装好 [w64devkit](https://github.com/skeeto/w64devkit)（或其他 MinGW-w64），把它的 `bin` 文件夹加进 PATH，然后运行 `powershell -ExecutionPolicy Bypass -File build.ps1`，便携版 exe 会生成在 `build` 文件夹里（`pack.bat` 会拷到 `build\dist`）。源码在 `src` 里：要快的部分是汇编文件（`.S`），由 gcc 调用 GNU 汇编器编译，其余是 C 文件（`.c`）。不链接 C 运行库，只用到 Windows 自带的系统库。界面文字在 `src\lang_text.h`（条目列表）和 `locales\*.h`（每种语言一个文件）；`python tools\check_langs.py` 可以检查两者是否同步。
+装好 [w64devkit](https://github.com/skeeto/w64devkit)（或其他 MinGW-w64），把它的 `bin` 文件夹加进 PATH，然后运行 `powershell -ExecutionPolicy Bypass -File build.ps1`，便携版 exe 会生成在 `build` 文件夹里（`pack.bat` 会拷到 `build\dist`）。源码在 `src` 里：要快的部分是汇编文件（`.S`），由 gcc 调用 GNU 汇编器编译，其余是 C 文件（`.c`）。不链接 C 运行库，只用到 Windows 自带的系统库。界面文字在 `src\lang_text.h`（条目列表）和 `locales\*.h`（每种语言一个文件）；`python extra_tools\check_langs.py` 可以检查两者是否同步。
 
 ## 许可证
 

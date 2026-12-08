@@ -34,7 +34,7 @@
  *   src/shot.S       w_poke_class "sniplite.poke"
  *   src/ov_base.S    .Lw_poke    "sniplite.poke"
  *   src/ov_show.S    .Lw_title   "sniplite"
- * Regenerate their .short values after a rename (tools/wstr.py prints them). */
+ * Regenerate their .short values after a rename (extra_tools/wstr.py prints them). */
 
 /* File-name patterns built from the name. */
 #define APP_OLD_GLOB    APP_NAME_W L".*.old"  /* swap leftovers: "sniplite.*.old" */
@@ -62,16 +62,17 @@
  * they name the upstream project on purpose, so leave "sniplite" here even
  * when rebranding. Two languages: res/sniplite.rc has one StringFileInfo
  * block per language and Windows picks by the system UI language. */
-#define APP_FILE_DESC_EN       "Extremely lightweight screenshot and pin tool - a personalized fork of the open-source project 'sniplite'"
-#define APP_FILE_DESC_ZH       "极其轻巧的截图、贴图工具，基于原开源项目 【sniplite】 的个性化定制版"
+#define APP_FILE_DESC_EN       "sniplite-extremely lightweight screenshot and pin tool"
+#define APP_FILE_DESC_ZH       "sniplite-极其轻巧的截图、贴图工具"
 #define APP_LEGAL_COPYRIGHT    "MIT License"       /* LegalCopyright */
+
 /* Not emitted yet - uncomment the define AND the matching VALUE line in
  * res/sniplite.rc to enable:
- *   APP_COMPANY_NAME     "..."   CompanyName      (公司)
- *   APP_COMMENTS         "..."   Comments         (注释)
- *   APP_INTERNAL_NAME    APP_EXE_A  InternalName (内部名称)
- *   APP_LEGAL_TRADEMARKS "..."   LegalTrademarks (商标)
- *   APP_LCID             0x409,1200  a second Translation block for more
+ * #define APP_COMPANY_NAME     "..."    CompanyName    (公司)
+ * #define APP_COMMENTS         "..."    Comments    (注释) 
+ * #define APP_INTERNAL_NAME    APP_EXE_A  InternalName (内部名称)
+ * #define APP_LEGAL_TRADEMARKS "..."   LegalTrademarks (商标)
+ * #define APP_LCID             0x409,1200  a second Translation block for more
  *                                  languages in the version info
  */
 
@@ -79,10 +80,10 @@
  *   res/sniplite.rc, res/setup.rc   - #include "appinfo.h" and use APP_* below
  *   the .S files in src             - the UTF-16 .short strings listed above
  *   src/lang_text.h + locales       - user-visible texts that mention the name
- *                                     (tools/rebrand.py rewrites them)
+ *                                     (extra_tools/rebrand.py rewrites them)
  *   build.ps1, pack.bat             - read APP_EXE_A from this file
  *   README.md, docs/README.zh-CN.md - documentation
- *   tools/rebrand.py, tools/wstr.py - the helper scripts
+ *   extra_tools/rebrand.py, extra_tools/wstr.py - the helper scripts
  *
  * ---- can the name be Chinese? -------------------------------------------
  *
@@ -111,5 +112,5 @@
  *   C sources, lang_text.h, the locale headers, README   UTF-8 (no BOM)
  *   res .rc files     UTF-8, declared by "#pragma code_page(65001)" at the top
  *   the .S files      UTF-16 as explicit .short code units - regenerate with
- *                   tools/wstr.py after a rename (it prints the values)
+ *                   extra_tools/wstr.py after a rename (it prints the values)
  *   sniplite.ini    UTF-8 without BOM; ASCII section/keys, UTF-8 values */

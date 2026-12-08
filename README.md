@@ -14,15 +14,15 @@ Extremely lightweight screenshot and pin tool.This is a personalized version of 
 Personal customizations:
 
 - OCR removed: `ocr_ui.c`, `ocr_table.c`, `ocr_get.c`, `ort.h` and the real engine are gone; `src\ocr.c` is a stub that reports the module as absent, so every OCR call site stays inert. The OCR settings page, hotkeys, tray/menu entries and `--ocr` helper are removed too.
-- Two languages only: `locales\en.h` + `locales\zh-CN.h`, generated from `src\lang_text.h` by `tools\split_langs.py`; `tools\check_langs.py` checks they match.
 - Save extension and encoder options: `save_ext`, `jpeg_quality`, `png_filter` in `sniplite.ini`; the WIC encoder options are written through the frame's property bag in `src\image.S` (`IPropertyBag::Write`), chosen by the actual file extension, not the setting.
-- `sniplite.com` and the installer are gone from the build; `sniplite.exe --daemon <command>` is the command-line path.
+- There is no longer 'sniplite.com' in the build and install program; The command line retains only what is necessary for the internal use of 'Exe' .
+- Two languages only: `locales\en.h` + `locales\zh-CN.h`, generated from `src\lang_text.h` by `extra_tools\split_langs.py`; `extra_tools\check_langs.py` checks they match.
 - `config_save` writes `sniplite.ini.tmp` and swaps it in, so a crash mid-write cannot leave half a file.
-- Rebranding: every program name lives in `src/appinfo.h` (`APP_*`); `res/*.rc` and `build.ps1` read it too. The display name (`APP_NAME_W`) may be Chinese; the exe name, ini section and internal class names must stay ASCII - see the comments in `appinfo.h`. `tools/rebrand.py` rewrites the texts, `tools/wstr.py` regenerates the `.S` UTF-16 strings.
+- Rebranding: every program name lives in `src/appinfo.h` (`APP_*`); `res/*.rc` and `build.ps1` read it too. The display name (`APP_NAME_W`) may be Chinese; the exe name, ini section and internal class names must stay ASCII - see the comments in `appinfo.h`. `extra_tools/rebrand.py` rewrites the texts, `extra_tools/wstr.py` regenerates the `.S` UTF-16 strings.
 
 [![English](https://img.shields.io/badge/English-1677e5?style=flat-square)](README.md) [![简体中文](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-eaeef2?style=flat-square)](docs/README.zh-CN.md)
 
-[![version](https://img.shields.io/github/v/tag/MrTangLuyao/sniplite?sort=date&label=version&style=flat-square&color=1677e5)](https://github.com/MrTangLuyao/sniplite/releases) [![system](https://img.shields.io/badge/system-Windows%2010%20%2F%2011-3b82f6?style=flat-square)](#download) [![license](https://img.shields.io/badge/license-MIT-3b82f6?style=flat-square)](LICENSE)
+[![version](https://img.shields.io/github/v/tag/guchenfeng/sniplite-fork?sort=date&label=version&style=flat-square&color=1677e5)](https://github.com/guchenfeng/sniplite-fork/tags) [![system](https://img.shields.io/badge/system-Windows%2010%20%2F%2011-3b82f6?style=flat-square)](#download) [![license](https://img.shields.io/badge/license-MIT-3b82f6?style=flat-square)](LICENSE)
 
 ## Default shortcuts
 
@@ -66,7 +66,9 @@ About 50 MB most of the time, nearly all of it held by the graphics driver, and 
 
 **Can it open straight into a capture, like QQ, and quit afterwards?**
 
-Tick "Capture on opening, quit when done" on the General page of Settings. Then opening sniplite starts a capture at once, and sniplite quits when it is done (after its pins are closed). Started with Windows, it still stays in the tray; hold Shift while opening it for Settings. `sniplite capture --once` does the same from the command line.
+Tick "Capture on opening, quit when done" on the General page of Settings. Then opening sniplite starts a capture at once, and sniplite quits when it is done (after its pins are closed). Started with Windows, it still stays in the tray; hold Shift while opening it for Settings.
+
+> Removed: `sniplite capture --once` does the same from the command line.
 
 **What does it leave on my computer?**
 
@@ -78,11 +80,13 @@ sniplite follows the language of Windows. To use another, open Settings from the
 
 **Is there a command line?**
 
-Yes: `sniplite.exe` takes the same commands (`sniplite.exe help` lists them). There is no separate console helper in this fork; being a GUI program it shows errors in a message box instead of the terminal.
+*No, the personalized version removed that.*
+
+> Yes. Run sniplite help to see it.
 
 ## Build it yourself
 
-Install [w64devkit](https://github.com/skeeto/w64devkit) (or another MinGW-w64), add its `bin` folder to PATH and run `powershell -ExecutionPolicy Bypass -File build.ps1`; the portable exe appears in the `build` folder (`pack.bat` copies it to `build\dist`). The source is in `src`: the fast parts are assembly files (`.S`), assembled by gcc with the GNU assembler, the rest is C (`.c`). No C runtime is linked, only the system libraries that come with Windows. Texts live in `src\lang_text.h` (the list) and `locales\*.h` (one file per language); `python tools\check_langs.py` verifies they stay in sync.
+Install [w64devkit](https://github.com/skeeto/w64devkit) (or another MinGW-w64), add its `bin` folder to PATH and run `powershell -ExecutionPolicy Bypass -File build.ps1`; the portable exe appears in the `build` folder (`pack.bat` copies it to `build\dist`). The source is in `src`: the fast parts are assembly files (`.S`), assembled by gcc with the GNU assembler, the rest is C (`.c`). No C runtime is linked, only the system libraries that come with Windows. Texts live in `src\lang_text.h` (the list) and `locales\*.h` (one file per language); `python extra_tools\check_langs.py` verifies they stay in sync.
 
 ## License
 

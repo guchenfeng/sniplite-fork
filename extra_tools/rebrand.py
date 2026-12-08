@@ -2,11 +2,11 @@
 
 After editing APP_* in src/appinfo.h, run:
 
-    python tools/rebrand.py NewName
+    python extra_tools/rebrand.py NewName
 
 It replaces the name in the user-visible strings of src/lang_text.h and the
 READMEs (case variants: sniplite / Sniplite / SNIPLITE). locales/*.h are NOT
-touched: they are generated - run tools/split_langs.py afterwards to rebuild
+touched: they are generated - run extra_tools/split_langs.py afterwards to rebuild
 them from lang_text.h.
 
 Review the diff afterwards: inside sentences a capitalized form may read
@@ -27,7 +27,7 @@ TARGETS = [
 
 def main():
     if len(sys.argv) != 2:
-        sys.exit("usage: python tools/rebrand.py <new-name>")
+        sys.exit("usage: python extra_tools/rebrand.py <new-name>")
     new = sys.argv[1]
     for path in TARGETS:
         if not os.path.exists(path):

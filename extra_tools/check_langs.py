@@ -6,7 +6,7 @@ lang_text.h lists one X(name) per text, split by the #if program sections
 locales/<lang>.h must have one X("text") per name, in the same order and under
 the same section markers, or the language shows the wrong strings.
 
-Run from the repository root:  python tools/check_langs.py
+Run from the repository root:  python extra_tools/check_langs.py
 Exit code 0 when everything matches, 1 otherwise.
 """
 import io
