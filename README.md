@@ -2,9 +2,17 @@
 
 <img src="pics/icon.png" width="96" alt="sniplite icon">
 
+![English](https://img.shields.io/badge/English-1677e5?style=flat-square) [![简体中文](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-eaeef2?style=flat-square)](docs/README.zh-CN.md)
+
+[![version](https://img.shields.io/github/v/tag/guchenfeng/sniplite-fork?sort=date&label=version&style=flat-square&color=1677e5)](https://github.com/guchenfeng/sniplite-fork/tags) ![system](https://img.shields.io/badge/system-Windows%2010%20%2F%2011-3b82f6?style=flat-square) [![license](https://img.shields.io/badge/license-MIT-3b82f6?style=flat-square)](LICENSE)
+
+</div>
+
 # sniplite
 
-Extremely lightweight screenshot and pin tool.This is a personalized version of the "v1.6.1" version of the open-source project: [MrTangLuyao/sniplite](https://github.com/MrTangLuyao/sniplite)
+Extremely lightweight screenshot and pin tool.
+
+*This is a personalized version of the "v1.6.1" version of the open-source project: [MrTangLuyao/sniplite](https://github.com/MrTangLuyao/sniplite)*
 
 > [!TIP]
 > The icon is at the right end of the taskbar; click the small arrow there if you do not see it. To keep it in view, search Windows Settings for "Other system tray icons" and turn sniplite on.
@@ -20,9 +28,27 @@ Personal customizations:
 - `config_save` writes `sniplite.ini.tmp` and swaps it in, so a crash mid-write cannot leave half a file.
 - Rebranding: every program name lives in `src/appinfo.h` (`APP_*`); `res/*.rc` and `build.ps1` read it too. The display name (`APP_NAME_W`) may be Chinese; the exe name, ini section and internal class names must stay ASCII - see the comments in `appinfo.h`. `extra_tools/rebrand.py` rewrites the texts, `extra_tools/wstr.py` regenerates the `.S` UTF-16 strings.
 
-[![English](https://img.shields.io/badge/English-1677e5?style=flat-square)](README.md) [![简体中文](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-eaeef2?style=flat-square)](docs/README.zh-CN.md)
+### Component layout explanation(`res\sniplite.rc`)
 
-[![version](https://img.shields.io/github/v/tag/guchenfeng/sniplite-fork?sort=date&label=version&style=flat-square&color=1677e5)](https://github.com/guchenfeng/sniplite-fork/tags) [![system](https://img.shields.io/badge/system-Windows%2010%20%2F%2011-3b82f6?style=flat-square)](#download) [![license](https://img.shields.io/badge/license-MIT-3b82f6?style=flat-square)](LICENSE)
+The settings window is a plain Win32 dialog: `IDD_SETTINGS` holds a tab control (`IDC_TABS`), and each `IDD_PAGE_*` is a child dialog template stretched over the tab's display area. One line per control; comments are allowed (`/* ... */`).
+
+Two parameter orders exist - mind which form you use:
+
+```rc
+PUSHBUTTON  "", IDC_DEFAULTS, 152, 200, 60, 15
+/*        text  id           x    y    w   h   [style]  -> style AFTER geometry */
+
+CONTROL     "", IDC_TABS, "SysTabControl32", WS_TABSTOP, 6, 6, 240, 256
+/*        text  id      class            style        x   y   w    h  -> style BEFORE geometry */
+```
+
+- `x`, `y` - the control's top-left corner, measured from the dialog's (or page's) top-left corner
+- `width`, `height` - control size in dialog base units (scale with font and DPI, not pixels)
+- `style` - `WS_*`/`BS_*`/`CBS_*`/`ES_*` flags joined by `|`; optional on the keyword forms
+- A `COMBOBOX`'s height is the room its drop-down list needs when open; closed, it is one line high
+- Control IDs (`IDC_*`) are defined in `res\resource.h`; texts are set from `src\lang_text.h` at runtime, the `.rc` only carries geometry
+
+Control text is never stored in the `.rc` (it is filled in by `settings.c` from the language tables), so to move or resize a control you only edit its `x, y, width, height` numbers.
 
 ## Default shortcuts
 
@@ -93,24 +119,3 @@ Install [w64devkit](https://github.com/skeeto/w64devkit) (or another MinGW-w64),
 [MIT](LICENSE)
 
 
-### Settings-dialog layout (`res\sniplite.rc`)
-
-The settings window is a plain Win32 dialog: `IDD_SETTINGS` holds a tab control (`IDC_TABS`), and each `IDD_PAGE_*` is a child dialog template stretched over the tab's display area. One line per control; comments are allowed (`/* ... */`).
-
-Two parameter orders exist - mind which form you use:
-
-```rc
-PUSHBUTTON  "", IDC_DEFAULTS, 152, 200, 60, 15
-/*        text  id           x    y    w   h   [style]  -> style AFTER geometry */
-
-CONTROL     "", IDC_TABS, "SysTabControl32", WS_TABSTOP, 6, 6, 240, 256
-/*        text  id      class            style        x   y   w    h  -> style BEFORE geometry */
-```
-
-- `x`, `y` - the control's top-left corner, measured from the dialog's (or page's) top-left corner
-- `width`, `height` - control size in dialog base units (scale with font and DPI, not pixels)
-- `style` - `WS_*`/`BS_*`/`CBS_*`/`ES_*` flags joined by `|`; optional on the keyword forms
-- A `COMBOBOX`'s height is the room its drop-down list needs when open; closed, it is one line high
-- Control IDs (`IDC_*`) are defined in `res\resource.h`; texts are set from `src\lang_text.h` at runtime, the `.rc` only carries geometry
-
-Control text is never stored in the `.rc` (it is filled in by `settings.c` from the language tables), so to move or resize a control you only edit its `x, y, width, height` numbers.
