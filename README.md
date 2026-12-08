@@ -10,7 +10,7 @@
 
 # sniplite
 
-Extremely lightweight screenshot and pin tool.
+A tiny, fast screenshot and pin tool, with its core written in assembly
 
 *This is a personalized version of the "v1.6.1" version of the open-source project: [MrTangLuyao/sniplite](https://github.com/MrTangLuyao/sniplite)*
 

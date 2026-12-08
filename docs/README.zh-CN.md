@@ -10,7 +10,7 @@
 
 # sniplite
 
-极其轻巧的截图、贴图工具。
+极度轻量的截图贴图工具，核心用汇编开发
 
 *本项目是基于开源项目 [【MrTangLuyao/sniplite】](https://github.com/MrTangLuyao/sniplite) 的 v1.6.1 版本的个性化定制版*
 
