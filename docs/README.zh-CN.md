@@ -19,7 +19,7 @@
 
 ## 定制版说明
 
-个性化定制：
+### 个性化定制汇总
 
 - 移除 OCR 相关组件：`ocr_ui.c`、`ocr_table.c`、`ocr_get.c`、`ort.h` 和识别引擎全部删除；`src\ocr.c` 是桩实现，所有 OCR 调用点保持惰性。OCR 设置页、热键、托盘/菜单入口和 `--ocr` 辅助进程一并移除。
 - 保存后缀与编码选项：`sniplite.ini` 里存 `save_ext`、`jpeg_quality`、`png_filter`；WIC 编码器选项在 `src\image.S` 里经属性包写入（`IPropertyBag::Write`），按实际文件扩展名选择而非设置值。
@@ -47,6 +47,14 @@ CONTROL     "", IDC_TABS, "SysTabControl32", WS_TABSTOP, 6, 6, 240, 256
 - `style`——`|` 连接的 `WS_*`/`BS_*`/`CBS_*`/`ES_*` 窗口样式；关键字形式下可省略
 - `COMBOBOX` 的高度是下拉列表展开所需的空间，收起时只有一行高
 - 控件 ID（`IDC_*`）定义在 `res\resource.h`；控件文字不写在 `.rc` 里，运行时由 `settings.c` 从语言表填充，所以改布局只需动 `x, y, width, height` 几个数字
+
+### 改名步骤 （[定制版说明-个性化定制汇总](#个性化定制汇总)）
+
+1. 改 src/appinfo.h 的 APP_* 值（名字、exe、版本都在这一个文件）
+2. python extra_tools/rebrand.py captool（改文案）
+3. python extra_tools/split_langs.py（重新生成语言文件）
+4. python extra_tools/wstr.py "captool.overlay" 等（更新 .S 里的 UTF-16 字符串）
+5. build.ps1 编译
 
 ## 默认快捷键
 

@@ -19,7 +19,7 @@ A tiny, fast screenshot and pin tool, with its core written in assembly
 
 ## Fork notes
 
-Personal customizations:
+### Personal customizations
 
 - OCR removed: `ocr_ui.c`, `ocr_table.c`, `ocr_get.c`, `ort.h` and the real engine are gone; `src\ocr.c` is a stub that reports the module as absent, so every OCR call site stays inert. The OCR settings page, hotkeys, tray/menu entries and `--ocr` helper are removed too.
 - Save extension and encoder options: `save_ext`, `jpeg_quality`, `png_filter` in `sniplite.ini`; the WIC encoder options are written through the frame's property bag in `src\image.S` (`IPropertyBag::Write`), chosen by the actual file extension, not the setting.
@@ -49,6 +49,14 @@ CONTROL     "", IDC_TABS, "SysTabControl32", WS_TABSTOP, 6, 6, 240, 256
 - Control IDs (`IDC_*`) are defined in `res\resource.h`; texts are set from `src\lang_text.h` at runtime, the `.rc` only carries geometry
 
 Control text is never stored in the `.rc` (it is filled in by `settings.c` from the language tables), so to move or resize a control you only edit its `x, y, width, height` numbers.
+
+### Rebranding name steps ([Fork notes - Personal customizations](#personal-customizations))
+
+1. Modify the APP_* values in src/appinfo.h (the name, exe, and version are all in this file)
+2. python extra_tools/rebrand.py captool (Modify display text)
+3. python extra_tools/split_langs.py (Regenerate language file)
+4. python extra_tools/wstr.py "captool.overlay" etc. (Update the UTF-16 string in .S)
+5. build.ps1 build
 
 ## Default shortcuts
 

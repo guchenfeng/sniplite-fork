@@ -4,8 +4,7 @@ After editing APP_* in src/appinfo.h, run:
 
     python extra_tools/rebrand.py NewName
 
-It replaces the name in the user-visible strings of src/lang_text.h and the
-READMEs (case variants: sniplite / Sniplite / SNIPLITE). locales/*.h are NOT
+It replaces the name in the user-visible strings of src/lang_text.h (case variants: sniplite / Sniplite / SNIPLITE). locales/*.h are NOT
 touched: they are generated - run extra_tools/split_langs.py afterwards to rebuild
 them from lang_text.h.
 
@@ -21,8 +20,6 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 OLD = "sniplite"
 TARGETS = [
     os.path.join(ROOT, "src", "lang_text.h"),
-    os.path.join(ROOT, "README.md"),
-    os.path.join(ROOT, "docs", "README.zh-CN.md"),
 ]
 
 def main():
